@@ -1,12 +1,7 @@
-<?php 
+<?php require_once "validador_acesso.php" ?>
 
-  session_start();
 
-    if (!isset($_SESSION["autenticado"]) || $_SESSION["autenticado"] != "SIM"){
-        header("Location: index.php?login=erro2");
-    }
 
-?>
 
 <html>
   <head>
@@ -27,10 +22,15 @@
   <body>
 
     <nav class="navbar navbar-dark bg-dark">
-      <a class="navbar-brand" href="#">
+      <a class="navbar-brand" href="home.php">
         <img src="logo.png" width="30" height="30" class="d-inline-block align-top" alt="">
         App Help Desk
       </a>
+      <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="logoff.php"><strong>SAIR</strong></a>
+          </li>
+        </ul>
     </nav>
 
     <div class="container">    
@@ -39,32 +39,44 @@
         <div class="card-consultar-chamado">
           <div class="card">
             <div class="card-header">
-              Consulta de chamado
+              Consulta de chamado  
             </div>
             
             <div class="card-body">
               
-              <div class="card mb-3 bg-light">
-                <div class="card-body">
-                  <h5 class="card-title">Título do chamado...</h5>
-                  <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
-                  <p class="card-text">Descrição do chamado...</p>
+                <?php
+                  $linhas = file("chamados.txt");
 
+                  foreach ($linhas as $linha) {
+                    if ($linha != "") {
+                      $dados = explode("|", $linha);
+
+                      $email = $dados[0];
+                      $titulo = $dados[1];
+                      $categoria = $dados[2];
+                      $descricao = $dados[3];
+                      $data = $dados[4];
+                ?>
+
+                <div class="card mb-3 bg-light">
+                  <div class="card-body">
+                    <p>Data do chamado: <?= $data ?></p>
+                    <h5 class="card-title"><?= $titulo ?></h5>
+                    <h6 class="card-subtitle mb-2 text-muted"><?= $categoria ?></h6>
+                    <p class="card-text"><?= $descricao ?></p>
+                    
+                    
+                  </div>
                 </div>
-              </div>
 
-              <div class="card mb-3 bg-light">
-                <div class="card-body">
-                  <h5 class="card-title">Título do chamado...</h5>
-                  <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
-                  <p class="card-text">Descrição do chamado...</p>
-
-                </div>
-              </div>
+                <?php
+                  }
+                }
+                ?>
 
               <div class="row mt-5">
                 <div class="col-6">
-                  <button class="btn btn-lg btn-warning btn-block" type="submit">Voltar</button>
+                  <a class="btn btn-lg btn-warning btn-block" href="home.php">Voltar</a>
                 </div>
               </div>
             </div>

@@ -18,6 +18,8 @@
     if ($usuario_autenticado){
         echo "Autenticado";
         $_SESSION["autenticado"] = "SIM";
+        $_SESSION["email"] = $_POST["email"];
+        header("Location: home.php");
     } else {
         $_SESSION["autenticado"] = "NAO";
         header("Location: index.php?login=erro");
